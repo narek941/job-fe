@@ -31,7 +31,7 @@ const STEPS = [
   {
     n: '04',
     title: 'Apply in one tap',
-    body: 'A grounded cover letter is drafted and a real Gmail draft lands in your account — CV attached, ready to review and send.',
+    body: 'A grounded cover letter is written and sent from your own Gmail with your CV attached, or prepared as a two-tap Telegram message when the recruiter asks for one.',
   },
 ]
 
@@ -61,7 +61,7 @@ const PLANS = [
       '50 applies per week',
       'Unlimited search queries',
       'All sources incl. LinkedIn',
-      'Gmail drafts with CV attached',
+      'Send from your Gmail, CV attached',
       'Interview prep per match',
       'Salary insights',
     ],
@@ -85,7 +85,7 @@ const PLANS = [
 const FAQS = [
   {
     q: 'Does JobFox send emails without my approval?',
-    a: 'Never. JobFox creates a draft in your own Gmail with the cover letter and your CV attached. Nothing leaves your account until you press Send.',
+    a: 'Only when you tap Apply on a job, or if you turn on auto-apply for your best matches. Auto-apply tells you about every application it sends and is capped per day.',
   },
   {
     q: 'Will employers see that I used automation?',
@@ -93,11 +93,11 @@ const FAQS = [
   },
   {
     q: 'Which job sources are covered?',
-    a: 'staff.am, job.am, myjob.am, curated Telegram job channels (@staffam, @Gortsiam, @bestjobinarmenia and more) and LinkedIn for worldwide roles.',
+    a: 'staff.am, iJob.am, job.am, myjob.am, curated Telegram job channels (@staffam, @iJobAm, @bestjobinarmenia and more) and LinkedIn for worldwide roles. Every profession, not just tech.',
   },
   {
     q: 'Is my Gmail account safe?',
-    a: 'JobFox uses Google OAuth with the narrowest scope that can create drafts (gmail.compose). It cannot read your mail, and you can revoke access at any time.',
+    a: 'JobFox asks Google only for permission to send email (gmail.send). It cannot read, search or delete your mail, and you can revoke access at any time.',
   },
   {
     q: 'Does it apply to jobs indiscriminately?',
@@ -161,7 +161,7 @@ export function Landing() {
             </h1>
             <p className="mt-6 max-w-xl text-lg text-neutral-600">
               Send your CV once. JobFox finds the jobs, scores the fit, writes the
-              cover letter, and drops a ready-to-send draft in your Gmail — every day.
+              cover letter, and sends it from your Gmail when you tap Apply — every day.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
               <a
