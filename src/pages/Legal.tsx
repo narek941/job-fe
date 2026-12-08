@@ -45,8 +45,9 @@ export function Terms() {
         <h2>3. Applications are yours</h2>
         <ul>
           <li>
-            Gmail drafts are created in <em>your</em> Gmail account and are
-            sent only when you press Send in Gmail.
+            Applications are sent from <em>your</em> Gmail account only when
+            you tap Apply on a job, or when you have turned on auto-apply.
+            Sends are capped per day to protect your account.
           </li>
           <li>
             If you enable <strong>auto-apply</strong>, you authorize JobFox
@@ -135,11 +136,10 @@ export function Privacy() {
           </li>
           <li>
             <strong>Gmail authorization</strong> (optional): an OAuth refresh
-            token with the <code>gmail.compose</code> scope — it lets us
-            create drafts and send mail you approve; it cannot read your
-            inbox. If you later opt into reply tracking, we will request the
-            separate <code>gmail.readonly</code> scope and tell you exactly
-            why.
+            token with the <code>gmail.send</code> scope only. It lets us send
+            the applications you approve from your Gmail; it cannot read,
+            search or delete your mail. To learn whether an employer replied,
+            the Telegram bot asks you a few days after each application.
           </li>
           <li>
             <strong>Usage data</strong>: jobs shown to you, applications,
