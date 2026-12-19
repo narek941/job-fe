@@ -2,6 +2,7 @@ import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react
 import { FoxMark } from './components/FoxMark'
 import { AuthProvider, useAuth } from './lib/auth'
 import { Account } from './pages/Account'
+import { Calendar } from './pages/Calendar'
 import { Dashboard } from './pages/Dashboard'
 import { Landing } from './pages/Landing'
 import { Privacy, Terms } from './pages/Legal'
@@ -19,12 +20,12 @@ function Nav() {
   const { user, logout } = useAuth()
   return (
     <header className="sticky top-0 z-50 border-b border-edge/80 bg-white/75 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-6">
         <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-neutral-900">
           <FoxMark size={24} color="#0ea5e9" />
-          JobFox
+          <span className={user ? 'hidden sm:inline' : ''}>JobFox</span>
         </Link>
-        <div className="flex items-center gap-6 text-sm font-medium text-neutral-600">
+        <div className="flex items-center gap-3 whitespace-nowrap text-[13px] font-medium text-neutral-600 sm:gap-6 sm:text-sm">
           <a href="/#how" className="hidden transition hover:text-fox-accent sm:block">
             How it works
           </a>
@@ -38,6 +39,9 @@ function Nav() {
             <>
               <Link to="/dashboard" className="hover:underline">
                 Dashboard
+              </Link>
+              <Link to="/calendar" className="hover:underline">
+                Interviews
               </Link>
               <Link to="/account" className="hover:underline">
                 Account
@@ -75,6 +79,14 @@ export default function App() {
             element={
               <RequireAuth>
                 <Dashboard />
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/calendar"
+            element={
+              <RequireAuth>
+                <Calendar />
               </RequireAuth>
             }
           />

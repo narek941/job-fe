@@ -11,9 +11,18 @@ Vite + React + TypeScript + Tailwind CSS v4.
 - `/` — landing page (hero, how-it-works, metrics, pricing, FAQ)
 - `/login` — Telegram Login Widget + demo mode
 - `/dashboard` — application funnel and recent-matches table (auth required)
+- `/calendar` — interview calendar: upcoming interviews by day, add/remove,
+  timezone check for the Telegram reminders (auth required)
 - `/account` — every product setting: profile, search queries, locations,
   extra Telegram channels (defaults shown as locked), worldwide ratio,
   notify/auto-apply thresholds, pause, muted companies (auth required)
+
+## Install as an app (PWA)
+
+`public/manifest.webmanifest` + `public/sw.js` make the site installable
+("Add to Home Screen" on iOS, "Install app" on Android/desktop). The
+service worker is registered in production builds only, caches the app
+shell and hashed assets, and never caches `/api` calls.
 
 ## Auth
 
