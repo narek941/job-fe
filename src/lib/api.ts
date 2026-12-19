@@ -75,6 +75,7 @@ export type UserProfile = {
   gmail_connected: boolean
   gmail_address: string | null
   timezone?: string
+  email_digest?: boolean
 }
 
 export type Interview = {
@@ -192,6 +193,7 @@ const DEMO_USER: UserProfile = {
   cv_filename: 'demo_cv.pdf',
   gmail_connected: false,
   gmail_address: null,
+  email_digest: false,
 }
 
 function demoUser(): UserProfile {

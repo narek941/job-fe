@@ -184,6 +184,7 @@ export function Account() {
         muted_companies: form.muted_companies,
         auto_apply: form.auto_apply,
         paused: form.paused,
+        email_digest: form.email_digest ?? false,
         min_score_notify: form.min_score_notify,
         min_score_auto_apply: form.min_score_auto_apply,
         worldwide_ratio: form.worldwide_ratio,
@@ -434,6 +435,16 @@ export function Account() {
             onChange={(v) => set('paused', v)}
             label="Pause JobFox"
             sub="Stops daily discovery and notifications until you resume"
+          />
+          <Toggle
+            checked={form.email_digest ?? false}
+            onChange={(v) => set('email_digest', v)}
+            label="Daily email digest"
+            sub={
+              form.email
+                ? `New matches and upcoming interviews, every morning at 9:00, to ${form.email}`
+                : 'Add your email above to get new matches and interviews by email every morning'
+            }
           />
         </Section>
 
