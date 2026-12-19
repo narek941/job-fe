@@ -74,6 +74,27 @@ export type UserProfile = {
   cv_filename: string | null
   gmail_connected: boolean
   gmail_address: string | null
+  timezone?: string
+}
+
+export type Interview = {
+  id: number
+  job_id: number | null
+  scheduled_at: string
+  title: string | null
+  notes: string | null
+  source: 'manual' | 'auto' | string
+  created_at: string
+  job_title: string | null
+  company: string | null
+  url: string | null
+}
+
+export type NewInterview = {
+  scheduled_at: string
+  job_id?: number | null
+  title?: string | null
+  notes?: string | null
 }
 
 export type TelegramAuthPayload = {
@@ -292,6 +313,71 @@ export async function getJobs(): Promise<{ data: Job[]; demo: boolean }> {
 export async function getJobEvents(jobId: number): Promise<JobEvent[]> {
   if (isDemo()) return DEMO_EVENTS[jobId] ?? []
   return request<JobEvent[]>(`/api/jobs/${jobId}/events`)
+}
+
+// ---------------------------------------------------------------------------
+// Interview calendar
+// ---------------------------------------------------------------------------
+
+const DEMO_INTERVIEWS_KEY = 'jobfox_demo_interviews'
+
+function demoInterviews(): Interview[] {
+  const stored = localStorage.getItem(DEMO_INTERVIEWS_KEY)
+  if (stored) return JSON.parse(stored)
+  const at = new Date(Date.now() + 86400e3 * 2)
+  at.setHours(15, 0, 0, 0)
+  return [
+    {
+      id: 1, job_id: 1, scheduled_at: at.toISOString(), title: null,
+      notes: 'Technical interview with the frontend lead (Zoom).', source: 'auto',
+      created_at: new Date().toISOString(), job_title: 'Senior React Developer',
+      company: 'Acme Inc', url: 'https://staff.am',
+    },
+  ]
+}
+
+function saveDemoInterviews(list: Interview[]): void {
+  localStorage.setItem(DEMO_INTERVIEWS_KEY, JSON.stringify(list))
+}
+
+export async function getInterviews(upcoming = true): Promise<Interview[]> {
+  if (isDemo()) {
+    const cutoff = Date.now() - 2 * 3600e3
+    return demoInterviews()
+      .filter((i) => !upcoming || new Date(i.scheduled_at).getTime() >= cutoff)
+      .sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at))
+  }
+  return request<Interview[]>(`/api/interviews?upcoming=${upcoming}`)
+}
+
+export async function createInterview(input: NewInterview): Promise<Interview> {
+  if (isDemo()) {
+    const list = demoInterviews()
+    const job = DEMO_JOBS.find((j) => j.id === input.job_id)
+    const iv: Interview = {
+      id: Math.max(0, ...list.map((i) => i.id)) + 1,
+      job_id: job?.id ?? null,
+      scheduled_at: input.scheduled_at,
+      title: input.title ?? null,
+      notes: input.notes ?? null,
+      source: 'manual',
+      created_at: new Date().toISOString(),
+      job_title: job?.title ?? null,
+      company: job?.company ?? null,
+      url: job?.url ?? null,
+    }
+    saveDemoInterviews([...list, iv])
+    return iv
+  }
+  return request<Interview>('/api/interviews', { method: 'POST', body: JSON.stringify(input) })
+}
+
+export async function deleteInterview(id: number): Promise<void> {
+  if (isDemo()) {
+    saveDemoInterviews(demoInterviews().filter((i) => i.id !== id))
+    return
+  }
+  await request(`/api/interviews/${id}`, { method: 'DELETE' })
 }
 
 export { UnauthorizedError }
